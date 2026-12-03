@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+:root{
+  --branco: #ffff;
+  --verde_neon: #dcff13;
+  --preto: #2b2b2b;
+  --cinza: #e3e3e3;
+  --verde_1: #00c800;
+}
+
+
+.filtros-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background-color: var(--branco);
+}
+
+.filtros-topo{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.filtros-titulo{
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--preto);
+    margin: 0;
+}
+
+.btn-limpar-filtros{
+    background: none;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--preto);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.filtros-lista{
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--cinza);
+    background-color: var(--branco);
+}
+
+.filtro-item{
+   border-bottom: 1px solid var(--cinza);
+}
+
+.filtro-item:last-child{
+    border-bottom: none;
+}
+
+.filtro-header{
+   width: 100%;
+   background-color: var(--branco);
+   border: none;
+   padding: 15px 16px;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   cursor: pointer;
+   transition: background-color 0.2s ease;
+}
+
+.filtro-header:hover{
+    background-color: var(--cinza);
+}
+
+.filtro-nome{
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--preto);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filtro-contador{
+    font-size: 12px;
+    font-weight: 600;
+    color: #00c800;
+}
+
+.filtros-seta{
+    color: var(--preto);
+    transition: transform 0.25s ease;
+}
+
+.filtro-seta.girada{
+    transform: rotate(180deg);
+}
+
+.filtro-opcoes{
+    padding: 4px 16px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--branco);
+}
+
+.filtro-opcao-label{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--preto);
+    cursor: pointer;
+    user-select: none;
+}
+
+.filtro-opcao-label input[type='checkbox']{
+    width: 16px;
+    height: 16px;
+    accent-color: var(--preto);
+    cursor: pointer;
+}
+
+.filtros-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+
+.filtro-seta {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.filtro-seta.girada {
+  transform: rotate(180deg);
+}

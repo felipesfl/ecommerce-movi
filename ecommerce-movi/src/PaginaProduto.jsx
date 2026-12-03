@@ -1,24 +1,62 @@
-import React from 'react';
-import './paginaproduto.css'
-import Header from './Header.jsx'
-import Produto from './Produto.jsx'
+import React, { useState } from 'react';
+import './paginaproduto.css';
+import Header from './Header.jsx';
+import Produto from './Produto.jsx';
+import Filtros from './Filtros.jsx';
+import ProductCard from './ProductCards.jsx'
+import Footer from './Footer.jsx'
 
-import banner from './assets/images/imagem_banner.png'
+import banner from './assets/images/imagem_banner.png';
 
-function PaginaProduto() {
-    return(
-        <>
-          <Header />
+const PaginaProduto = ({ termoBusca }) => {
+  const [filtrosSelecionados, setFiltrosSelecionados] = useState({});
 
-          <section className='banner-promo-wrapper'>
-              <div className="banner-promo-box">
-                  <img src={banner} alt="" className='banner-promo-img' />
-              </div>
-          </section>
+  const handleAlterarFiltro = (categoria, valor) => {
+    setFiltrosSelecionados((prev) => {
+      const atuais = prev[categoria] || [];
+      const jaExiste = atuais.includes(valor);
 
-          <Produto />
-        </>
-    )
-}
+      return {
+        ...prev,
+        [categoria]: jaExiste
+          ? atuais.filter((item) => item !== valor)
+          : [...atuais, valor],
+      };
+    });
+  };
+
+  const handleLimparFiltros = () => {
+    setFiltrosSelecionados({});
+  };
+
+  return (
+    <>
+      <Header />
+
+      <section className="banner-promo-wrapper">
+        <div className="banner-promo-box">
+          <img src={banner} alt="Banner Promocional" className="banner-promo-img" />
+        </div>
+      </section>
+
+      <div style={{maxWidth: '1320px', margin: '40px auto', padding: '0 20px', display: 'flex', gap: '30px', alignItems: 'flex-start',}}>
+        <Filtros filtrosSelecionados={filtrosSelecionados} onAlterarFiltro={handleAlterarFiltro} onLimparFiltros={handleLimparFiltros} />
+
+        <div style={{ flex: 1 }}>
+          <Produto termoBusca={termoBusca} filtros={filtrosSelecionados} />
+        </div>
+      </div>
+
+      <section className="banner-promo-wrapper">
+        <div className="banner-promo-box">
+          <img src={banner} alt="Banner Promocional" className="banner-promo-img" />
+        </div>
+      </section>
+
+      <ProductCard />
+      <Footer />
+    </>
+  );
+};
 
 export default PaginaProduto;
