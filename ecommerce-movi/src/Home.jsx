@@ -13,10 +13,10 @@ import banner02 from './assets/images/imagem_banner02.png'
 import banner03 from './assets/images/imagem_banner03.png'
 
 
-function Home(){
+function Home({ onNavegar }){
     return(
     <>
-       <Header />
+       <Header onNavegar={onNavegar}/>
        <Slider />
        <CategoryCard />
        <ProductCards />

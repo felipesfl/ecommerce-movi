@@ -8,7 +8,7 @@ import Footer from './Footer.jsx'
 
 import banner from './assets/images/imagem_banner.png';
 
-const PaginaProduto = ({ termoBusca }) => {
+const PaginaProduto = ({ termoBusca, onNavegar }) => {
   const [filtrosSelecionados, setFiltrosSelecionados] = useState({});
 
   const handleAlterarFiltro = (categoria, valor) => {
@@ -31,7 +31,7 @@ const PaginaProduto = ({ termoBusca }) => {
 
   return (
     <>
-      <Header />
+      <Header onNavegar={onNavegar}/>
 
       <section className="banner-promo-wrapper">
         <div className="banner-promo-box">

@@ -8,11 +8,11 @@ import carrinhoIcone from './assets/images/icone_carrinho.png'
 import userIcone from './assets/images/icone_usuario.png'
 import favoritoIcone from './assets/images/icone_favorito.png'
 
-const Header = () => {
+const Header = ({ onNavegar }) => {
     return(
         <header className="header-container">
             <div className="header-top">
-                 <div className="header-logo">
+                 <div className="header-logo" onClick={() => onNavegar && onNavegar('home')} style={{ cursor: 'pointer' }}>
                     <img src={logoImage} id="logo" alt="" srcset="" />
                  </div>
 
@@ -56,7 +56,10 @@ const Header = () => {
                     <li><a href="#masculino">Masculino</a></li>
                     <li><a href="#feminino">Feminino</a></li>
                     <li><a href="#infantil">Infantil</a></li>
-                    <li><a href="#calcados">Calçados</a></li>
+                    <li><a href="#calcados"onClick={(e) => {
+                                e.preventDefault();
+                                onNavegar && onNavegar('produtos');
+                            }}>Calçados</a></li>
                     <li><a href="#roupas">Roupas</a></li>
                     <li><a href="#corrida">Corrida</a></li>
                     <li><a href="#futebol">Futebol</a></li>

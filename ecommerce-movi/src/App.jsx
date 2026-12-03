@@ -1,14 +1,18 @@
-import React from "react";
-import Header from "./Header"; 
+import React, { useState } from 'react';
+import Home from './Home.jsx';
+import PaginaProduto from './PaginaProduto.jsx';
 
 function App() {
-  return (
-    <div className="min-h-screen bg-gray-100">
-      {/* O seu componente de cabeçalho */}
-      <Header />
+  const [paginaAtual, setPaginaAtual] = useState('home');
 
-      
-    </div>
+  return (
+    <>
+      {paginaAtual === 'home' ? (
+        <Home onNavegar={setPaginaAtual} />
+      ) : (
+        <PaginaProduto onNavegar={setPaginaAtual} />
+      )}
+    </>
   );
 }
 
