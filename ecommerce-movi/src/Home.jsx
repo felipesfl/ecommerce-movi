@@ -24,11 +24,7 @@ function Home(){
 
     <section className="banner-promo-wrapper">
       <div className="banner-promo-box">
-        <img 
-          src={banner01} 
-          alt="Banner Promocional" 
-          className="banner-promo-img" 
-        />
+        <img src={banner01} alt="Banner Promocional" className="banner-promo-img" />
       </div>
     </section>
 
