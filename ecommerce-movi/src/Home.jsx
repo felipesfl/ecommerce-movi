@@ -13,10 +13,10 @@ import banner02 from './assets/images/imagem_banner02.png'
 import banner03 from './assets/images/imagem_banner03.png'
 
 
-function Home({ onNavegar }){
+function Home({ onNavegar, onAdicionarCarrinho, onAbrirCarrinho, totalItensCarrinho }){
     return(
     <>
-       <Header onNavegar={onNavegar}/>
+       <Header onNavegar={onNavegar} onAbrirCarrinho={onAbrirCarrinho} totalItensCarrinho={totalItensCarrinho}/>
        <Slider />
        <CategoryCard />
        <ProductCards />
@@ -28,7 +28,7 @@ function Home({ onNavegar }){
       </div>
     </section>
 
-    <ProductCards />
+    <ProductCards onAdicionarCarrinho={onAdicionarCarrinho} />
 
    <section className='banner-duplo-wrapper'>
       <div className="banner-duplo-grid">

@@ -8,7 +8,7 @@ import Footer from './Footer.jsx'
 
 import banner from './assets/images/imagem_banner.png';
 
-const PaginaProduto = ({ termoBusca, onNavegar }) => {
+const PaginaProduto = ({ termoBusca, onNavegar, onAdicionarCarrinho, onAbrirCarrinho, totalItensCarrinho }) => {
   const [filtrosSelecionados, setFiltrosSelecionados] = useState({});
 
   const handleAlterarFiltro = (categoria, valor) => {
@@ -31,7 +31,7 @@ const PaginaProduto = ({ termoBusca, onNavegar }) => {
 
   return (
     <>
-      <Header onNavegar={onNavegar}/>
+      <Header onNavegar={onNavegar} onAbrirCarrinho={onAbrirCarrinho} totalItensCarrinho={totalItensCarrinho}/>
 
       <section className="banner-promo-wrapper">
         <div className="banner-promo-box">
@@ -43,7 +43,7 @@ const PaginaProduto = ({ termoBusca, onNavegar }) => {
         <Filtros filtrosSelecionados={filtrosSelecionados} onAlterarFiltro={handleAlterarFiltro} onLimparFiltros={handleLimparFiltros} />
 
         <div style={{ flex: 1 }}>
-          <Produto termoBusca={termoBusca} filtros={filtrosSelecionados} />
+          <Produto termoBusca={termoBusca} filtros={filtrosSelecionados} onAdicionarCarrinho={onAdicionarCarrinho} />
         </div>
       </div>
 
@@ -53,7 +53,7 @@ const PaginaProduto = ({ termoBusca, onNavegar }) => {
         </div>
       </section>
 
-      <ProductCard />
+      <ProductCard onAdicionarCarrinho={onAdicionarCarrinho} />
       <Footer />
     </>
   );

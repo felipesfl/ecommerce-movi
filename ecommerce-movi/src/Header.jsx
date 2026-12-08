@@ -8,7 +8,7 @@ import carrinhoIcone from './assets/images/icone_carrinho.png'
 import userIcone from './assets/images/icone_usuario.png'
 import favoritoIcone from './assets/images/icone_favorito.png'
 
-const Header = ({ onNavegar }) => {
+const Header = ({ onNavegar, onAbrirCarrinho, totalItensCarrinho }) => {
     return(
         <header className="header-container">
             <div className="header-top">
@@ -38,8 +38,12 @@ const Header = ({ onNavegar }) => {
                         </div>
                     </div>
 
-                     <div className="action-item cart-icon">
+                     <div className="action-item cart-icon" onClick={onAbrirCarrinho}>
                         <img src={carrinhoIcone} alt="Carrinho de compras" className="icon-large"/>
+                          {totalItensCarrinho > 0 && (
+                        <span style={{position: 'absolute',top: '-6px',right: '-8px',backgroundColor: '#dcff13',color: '#2b2b2b',fontSize: '11px',fontWeight: '700',width: '18px',height: '18px',borderRadius: '50%',display: 'flex',alignItems: 'center',justifyContent: 'center',}}>
+                          {totalItensCarrinho}
+                       </span>)}
                     </div>
 
                     <div className="action-item favorito-icon">

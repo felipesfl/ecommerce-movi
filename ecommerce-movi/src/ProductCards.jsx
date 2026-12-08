@@ -55,7 +55,7 @@ const produtos = [
   
 ];
 
-const ProductCards = () => {
+const ProductCards = ({onAdicionarCarrinho}) => {
   return (
     <section className="ofertas-section">
       <h2 className="ofertas-titulo">Ofertas do Dia</h2>
@@ -90,7 +90,7 @@ const ProductCards = () => {
               <p className="texto-frete">{produto.frete}</p>
             </div>
 
-            <button type="button" className="btn-comprar">Comprar</button>
+            <button type="button" className="btn-comprar" onClick={() => onAdicionarCarrinho && onAdicionarCarrinho(produto)}>Comprar</button>
           </article>
         ))}
       </div>

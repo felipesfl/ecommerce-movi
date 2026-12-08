@@ -151,7 +151,7 @@ const produtos = [
      },
 ]
 
-const Produto = ({ termoBusca = '' }) => {
+const Produto = ({ termoBusca = '', onAdicionarCarrinho}) => {
 
   const [paginaAtual, setPaginaAtual] = useState(1);
   const itensPorPagina = 6;
@@ -207,7 +207,7 @@ const Produto = ({ termoBusca = '' }) => {
                 <p className="texto-frete">{produto.frete}</p>
               </div>
 
-              <button type="button" className="btn-comprar">
+              <button type="button" className="btn-comprar" onClick={() => onAdicionarCarrinho && onAdicionarCarrinho(produto)}>
                 Comprar
               </button>
             </article>
