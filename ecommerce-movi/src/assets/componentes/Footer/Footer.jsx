@@ -1,11 +1,11 @@
 import React from 'react';
 import './footer.css';
 
-import logoMovi from './assets/images/logo_01.png';
-import iconeFacebook from './assets/images/icone_facebook.png';
-import iconeInstagram from './assets/images/icone_instagram.png';
-import iconeX from './assets/images/icone_x.png';
-import iconeYoutube from './assets/images/icone_youtube.png';
+import logoMovi from '../../images/logo_01.png';
+import iconeFacebook from '../../images/icone_facebook.png';
+import iconeInstagram from '../../images/icone_instagram.png';
+import iconeX from '../../images/icone_x.png';
+import iconeYoutube from '../../images/icone_youtube.png';
 
 const Footer = () => {
   return (

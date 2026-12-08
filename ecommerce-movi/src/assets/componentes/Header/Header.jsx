@@ -1,12 +1,12 @@
 import React from 'react';
 import './header.css';
 
-import logoImage from './assets/images/logo_01.png'
-import searchIcone from './assets/images/icone_buscar.png'
-import localizacaoIcone from './assets/images/icone_localizacao.png'
-import carrinhoIcone from './assets/images/icone_carrinho.png'
-import userIcone from './assets/images/icone_usuario.png'
-import favoritoIcone from './assets/images/icone_favorito.png'
+import logoImage from '../../images/logo_01.png'
+import searchIcone from '../../images/icone_buscar.png'
+import localizacaoIcone from '../../images/icone_localizacao.png'
+import carrinhoIcone from '../../images/icone_carrinho.png'
+import userIcone from '../../images/icone_usuario.png'
+import favoritoIcone from '../../images/icone_favorito.png'
 
 const Header = ({ onNavegar, onAbrirCarrinho, totalItensCarrinho }) => {
     return(

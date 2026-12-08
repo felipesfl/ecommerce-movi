@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './filtros.css';
 
-import setaIcone from './assets/images/icone_seta.png';
+import setaIcone from '../../images/icone_seta.png';
 
 const categoriasDeFiltro = [
   {

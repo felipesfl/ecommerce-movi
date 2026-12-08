@@ -1,9 +1,9 @@
 import React from 'react';
 import'./categorycard.css';
 
-import card01 from './assets/images/imagem_secao.png'
-import card02 from './assets/images/imagem_secao01.png'
-import card03 from './assets/images/imagem_secao03.png'
+import card01 from '../../images/imagem_secao.png'
+import card02 from '../../images/imagem_secao01.png'
+import card03 from '../../images/imagem_secao03.png'
 
 const cards = [
     {id: 1, image: card01, alt: 'Coleção Masculina', link: '#masculino'},

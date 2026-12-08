@@ -1,7 +1,7 @@
 import React from 'react';
 import './productcard.css';
 
-import productImg from './assets/images/imagem_produto.png';
+import productImg from '../../images/imagem_produto.png';
 
 const produtos = [
   {

@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import './paginaproduto.css';
-import Header from './Header.jsx';
-import Produto from './Produto.jsx';
-import Filtros from './Filtros.jsx';
-import ProductCard from './ProductCards.jsx'
-import Footer from './Footer.jsx'
+import Header from '../../componentes/Header/Header.jsx';
+import Produto from '../../componentes/Produto/Produto.jsx';
+import Filtros from '../../componentes/Filtros/Filtros.jsx';
+import ProductCard from '../../componentes/ProductCards/ProductCards.jsx';
+import Footer from '../../componentes/Footer/Footer.jsx';
 
-import banner from './assets/images/imagem_banner.png';
+import banner from '../../images/imagem_banner.png';
 
 const PaginaProduto = ({ termoBusca, onNavegar, onAdicionarCarrinho, onAbrirCarrinho, totalItensCarrinho }) => {
   const [filtrosSelecionados, setFiltrosSelecionados] = useState({});

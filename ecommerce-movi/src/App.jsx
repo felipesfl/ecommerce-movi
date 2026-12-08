@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import Home from './Home.jsx';
-import PaginaProduto from './PaginaProduto.jsx';
-import Carrinho from './Carrinho.jsx';
+
+import Home from './assets/pages/Home/Home.jsx';
+import PaginaProduto from './assets/pages/PaginaProduto/PaginaProduto.jsx';
+import Carrinho from './assets/componentes/Carrinho/Carrinho.jsx';
 
 function App() {
     const [paginaAtual, setPaginaAtual] = useState('home');

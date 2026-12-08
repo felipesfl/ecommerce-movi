@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import './slider.css';
 
-import slide01 from './assets/images/imagem_slide.png';
-import slide02 from './assets/images/imagem_slide01.png';
-import slide03 from './assets/images/imagem_slide02.png';
-import setaIcone from './assets/images/icone_seta.png';
+import slide01 from '../../images/imagem_slide.png';
+import slide02 from '../../images/imagem_slide01.png';
+import slide03 from '../../images/imagem_slide02.png';
+import setaIcone from '../../images/icone_seta.png';
 
 const slides = [
   { id: 1, image: slide01, alt: 'Slide 1' },

@@ -1,16 +1,16 @@
 import React from 'react';
 import './home.css';
-import Header from './Header.jsx';
-import Slider from './Slider.jsx'
-import CategoryCard from './CategoryCard.jsx'
-import ProductCards from './ProductCards.jsx'
-import CarroselMarcas from './CarroselMarcas.jsx'
-import Footer from './Footer.jsx'
+import Header from '../../componentes/Header/Header.jsx';
+import Slider from '../../componentes/Slider/Slider.jsx'
+import CategoryCard from '../../componentes/CategoryCards/CategoryCard.jsx'
+import ProductCards from '../../componentes/ProductCards/ProductCards.jsx'
+import CarroselMarcas from '../../componentes/ProductCards/ProductCards.jsx'
+import Footer from '../../componentes/Footer/Footer.jsx'
 
 
-import banner01 from './assets/images/imagem_banner.png'
-import banner02 from './assets/images/imagem_banner02.png'
-import banner03 from './assets/images/imagem_banner03.png'
+import banner01 from '../../images/imagem_banner.png'
+import banner02 from '../../images/imagem_banner02.png'
+import banner03 from '../../images/imagem_banner03.png'
 
 
 function Home({ onNavegar, onAdicionarCarrinho, onAbrirCarrinho, totalItensCarrinho }){

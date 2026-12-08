@@ -1,8 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import './produto.css'
 
-import productImg from './assets/images/imagem_produto.png'
-import setaIcone from './assets/images/icone_seta.png'
+import productImg from '../../images/imagem_produto.png'
+import setaIcone from '../../images/icone_seta.png'
 
 const produtos = [
    {
