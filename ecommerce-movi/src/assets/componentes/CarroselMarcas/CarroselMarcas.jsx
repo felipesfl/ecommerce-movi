@@ -1,37 +1,44 @@
-import React from 'react';
-import './carroselmarcas.css';
+import React from "react";
+import "./carroselmarcas.css";
 
-import logoAdidas from './assets/images/icone_adidas.png'
-import logoNike from './assets/images/icone_nike.png'
-import logoOlympikus from './assets/images/icone_olympikus.png'
-import logoUmbro from './assets/images/icone_umbro.png';
-import logoUnder from './assets/images/icone_under.png';
-import logoJoma from './assets/images/icone_joma.png'
+import logoAdidas from "../../images/icone_adidas.png";
+import logoNike from "../../images/icone_nike.png";
+import logoOlympikus from "../../images/icone_olympikus.png";
+import logoJoma from "../../images/icone_joma.png";
+import logoUmbro from "../../images/icone_umbro.png";
+import logoUnder from "../../images/icone_under.png";
+
+const marcas = [
+  { id: 1, nome: "Adidas", imagem: logoAdidas },
+  { id: 2, nome: "Nike", imagem: logoNike },
+  { id: 3, nome: "Olympikus", imagem: logoOlympikus },
+  { id: 4, nome: "Joma", imagem: logoJoma },
+  { id: 5, nome: "Umbro", imagem: logoUmbro },
+  { id: 6, nome: "Under Armour", imagem: logoUnder },
+];
 
 const CarroselMarcas = () => {
-    const marcas = [
-        {nome: 'Adidas', img: logoAdidas},
-        {nome: 'Nike', img: logoNike},
-        {nome: 'Olympikus', img: logoOlympikus},
-        {nome: 'Umbro', img: logoUmbro},
-        {nome: 'Under Armour', img: logoUnder},
-        {nome: 'Joma', img: logoJoma},
-    ];
+  return (
+    <section className="marcas-section">
+      <div className="marcas-marquee">
+        <div className="marcas-track">
+          {/* Primeira lista de marcas */}
+          {marcas.map((marca) => (
+            <div className="marca-item" key={`original-${marca.id}`}>
+              <img src={marca.imagem} alt={marca.nome} />
+            </div>
+          ))}
 
-    const listaInfinita = [...marcas, ...marcas, ...marcas];
-
-    return (
-        
-        <section className="marcas-container">
-                <div className="marcas-track">
-                    {listaInfinita.map((marca, index) => (
-                        <div className="marca-item" key={index}>
-                            <img src={marca.img} alt={marca.nome} />
-                        </div>
-                    ))}
-                </div>
-        </section>
-    );
+          {/* Lista duplicada para criar o efeito de loop infinito */}
+          {marcas.map((marca) => (
+            <div className="marca-item" key={`copia-${marca.id}`}>
+              <img src={marca.imagem} alt={marca.nome} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default CarroselMarcas;

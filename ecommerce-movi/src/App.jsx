@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import Home from './assets/pages/Home/Home.jsx';
 import PaginaProduto from './assets/pages/PaginaProduto/PaginaProduto.jsx';
 import Carrinho from './assets/componentes/Carrinho/Carrinho.jsx';
+import Favoritos from './assets/componentes/Favoritos/Favoritos.jsx';
 
 function App() {
     const [paginaAtual, setPaginaAtual] = useState('home');
@@ -51,6 +52,32 @@ function App() {
     };
 
     const totalItens = itensCarrinho.reduce((soma, item) => soma + item.quantidade, 0);
+    
+    const [favoritosAberto, setFavoritosAberto] = useState(false);
+
+    const [itensFavorito, setItensFavoritos] = useState(() => {
+      const salvo = localStorage.getItem('movi_favoritos');
+      return salvo ? JSON.parse(salvo) : [];
+    });
+
+    useEffect(() => {
+      localStorage.setItem('movi_favoritos', JSON.stringify(itensFavorito));
+    }, [itensFavorito]);
+
+    const alternarFavorito = (produto) => {
+        setItensFavoritos((prev) => {
+          const jaExiste = prev.some((item) => item.id === produto.id);
+          if(jaExiste) {
+            return prev.filter((item) => item.id !== produto.id);
+          }
+          return [...prev, produto];
+        });
+    };
+
+    const moverParaCarrinho = (produto) => {
+       adicionarAoCarrinho(pŕoduto);
+       setFavoritosAberto(false);
+    };
 
     return (
       <>
@@ -60,6 +87,9 @@ function App() {
               onAdicionarCarrinho={adicionarAoCarrinho} 
               onAbrirCarrinho={() => setCarrinhoAberto(true)} 
               totalItensCarrinho={totalItens}
+              onAbrirFavoritos={() => setFavoritosAberto(true)}
+              totalFavoritos={itensFavorito.length}
+              onAlterarFavorito={alternarFavorito}
             />
           ) : (
             <PaginaProduto 
@@ -77,6 +107,16 @@ function App() {
             onAlterarQuantidade={alterarQuantidade} 
             onRemoverItem={removerItem} 
             onFinalizarCompra={finalizarCompra} 
+          />
+
+          <Favoritos 
+             aberto={favoritosAberto}
+             onFechar={() => setFavoritosAberto(false)}
+             itens={itensFavorito}
+             onRemoverFavorito={(id) => 
+              setItensFavoritos((prev) => prev.filter((item) => item.id !== id))
+             }
+             onMoverParaCarrinho={moverParaCarrinho}
           />
       </>
     );
