@@ -1,12 +1,14 @@
 import React from 'react';
 import './footer.css';
 
+//Importação das imagens locais (logo das marcas e icones das redes soociais)
 import logoMovi from '../../images/logo_01.png';
 import iconeFacebook from '../../images/icone_facebook.png';
 import iconeInstagram from '../../images/icone_instagram.png';
 import iconeX from '../../images/icone_x.png';
 import iconeYoutube from '../../images/icone_youtube.png';
 
+// Componente der rodapé institucional exibido na base da página
 const Footer = () => {
   return (
     <footer className="footer-container">

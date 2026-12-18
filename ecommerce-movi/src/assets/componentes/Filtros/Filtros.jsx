@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import './filtros.css';
 
+// Importa o icone local de seta usada para indicar abrir/fechar cada seção
 import setaIcone from '../../images/icone_seta.png';
 
+//Lista estática com todas as categorias e opções de filtro disponivel na barra lateral
 const categoriasDeFiltro = [
   {
     id: 'marca',
@@ -46,9 +48,14 @@ const categoriasDeFiltro = [
   },
 ];
 
+// Componente da barra lateral de filtros (estilo acordeão/sanfona)
+//Recebe os filtros ativos e funções de atualização via props do componente pai (PaginaProduto.jsx)
+
 const Filtros = ({ filtrosSelecionados = {}, onAlterarFiltro, onLimparFiltros }) => {
+  // Estado local que controla quais seções de filtro estão abertas ou fechadas (ex: {marca: true, cor: false})
   const [abertos, setAbertos] = useState({});
 
+  // Alternas o estado de uma seção entre aberto e fechado ao clicar no cabeçalho  dela
   const alternarSecao = (id) => {
     setAbertos((prev) => ({
       ...prev,
@@ -56,18 +63,23 @@ const Filtros = ({ filtrosSelecionados = {}, onAlterarFiltro, onLimparFiltros })
     }));
   };
 
+
+  // Repassa para o componente pai qual categoria e opção foram marcadadas ou desmarcadas
   const handleCheckbox = (categoriaId, opcao) => {
     if (onAlterarFiltro) {
       onAlterarFiltro(categoriaId, opcao);
     }
   };
 
+  // Verifica se existe pelo menos uma opção masrcada em qualquer categoria
+  // Usado para decidir se o botão "Limpar" deve aparecer no topo
   const temFiltroAtivo = Object.values(filtrosSelecionados).some(
     (lista) => lista && lista.length > 0
   );
 
   return (
     <aside className="filtros-sidebar">
+      {/* Cabeçalho da barra lateral com titulo e botão condicional para limpar tudo */}
       <div className="filtros-topo">
         <h2 className="filtros-titulo">Filtros</h2>
         {temFiltroAtivo && (
@@ -77,9 +89,12 @@ const Filtros = ({ filtrosSelecionados = {}, onAlterarFiltro, onLimparFiltros })
         )}
       </div>
 
+     {/* Lista de grupos de filtro */}
       <div className="filtros-lista">
         {categoriasDeFiltro.map((grupo) => {
+          // Converte o valor em booleano para saber se o grupo atual está expandindo
           const estaAberto = !!abertos[grupo.id];
+          // Obtém as opções já selecionadas nesse grupo (ou array vazio se nenhuma)
           const selecionadosNoGrupo = filtrosSelecionados[grupo.id] || [];
 
           return (
@@ -100,9 +115,11 @@ const Filtros = ({ filtrosSelecionados = {}, onAlterarFiltro, onLimparFiltros })
                 />
               </button>
 
+              {/*Renderiza as opções (checkboxes) apenas quando a seção estiver aberta*/}
               {estaAberto && (
                 <div className="filtro-opcoes">
                   {grupo.opcoes.map((opcao) => {
+                    // Verifica se a opção aatuall está marcada no estado de filtros
                     const marcado = selecionadosNoGrupo.includes(opcao);
                     return (
                       <label className="filtro-opcao-label" key={opcao}>
