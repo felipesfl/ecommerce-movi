@@ -133,3 +133,91 @@
 .nav-links li a:hover {
   text-decoration: underline;
 }
+
+/* Fundo escuro do modal de CEP */
+.cep-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+/* Caixa branca do modal */
+.cep-modal {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 500px;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  color: #2b2b2b;
+}
+
+.cep-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cep-modal-header h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.cep-btn-fechar {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #555;
+}
+
+.cep-modal-desc {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.cep-form {
+  display: flex;
+  gap: 10px;
+}
+
+.cep-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.cep-input:focus {
+  border-color: #2b2b2b;
+}
+
+.cep-btn-confirmar {
+  padding: 10px 16px;
+  background-color: #dcff13;
+  color: #2b2b2b;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cep-btn-confirmar:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cep-erro {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #d93025;
+}
