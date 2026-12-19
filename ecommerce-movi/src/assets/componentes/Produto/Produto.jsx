@@ -1,9 +1,11 @@
 import React, {useState, useEffect} from 'react';
 import './produto.css'
 
+// Importação das imagens locais (foto do produto e icone da seta de paginacao)
 import productImg from '../../images/imagem_produto.png'
 import setaIcone from '../../images/icone_seta.png'
 
+// Lista estática com todos os produtos exibidos no cátalogo
 const produtos = [
    {
        id: 1,
@@ -151,24 +153,32 @@ const produtos = [
      },
 ]
 
+// Compponente que exibe o catálogo de produtos com buscas e paginação
+// Recebe o termo de busca a função de adicionar ao carrinho via props
 const Produto = ({ termoBusca = '', onAdicionarCarrinho}) => {
 
+  // Controla qual página da listagem está sendo exibida
   const [paginaAtual, setPaginaAtual] = useState(1);
+  // Quantidade fixa de produtos exibidos por pagina
   const itensPorPagina = 6;
 
+  // Sempre que o usuário digitar uma nova busca, volta automaticamente para página
   useEffect(() => {
     setPaginaAtual(1);
   }, [termoBusca]);
 
+  //Filtra a lista de produtos comparando o nome com o termo digitado
   const produtosFiltrados = produtos.filter((produto) =>
     produto.nome.toLowerCase().includes(termoBusca.toLowerCase())
   );
 
+  // Cálculo da paginação
   const totalPaginas = Math.ceil(produtosFiltrados.length / itensPorPagina);
   const indiceUltimo = paginaAtual * itensPorPagina;
   const indicePrimeiro = indiceUltimo - itensPorPagina;
   const produtosDaPagina = produtosFiltrados.slice(indicePrimeiro, indiceUltimo);
 
+  // Atualiza a página selecionada e rola suavemente de volta para o topo da tela
   const mudarPagina = (numero) => {
     setPaginaAtual(numero);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -177,6 +187,7 @@ const Produto = ({ termoBusca = '', onAdicionarCarrinho}) => {
   return (
     <>
       <section className="section-produtos">
+        {/* Grade que exibe apenas os produtos da página atual */}
         <div className="produtos-grid">
           {produtosDaPagina.map((produto) => (
             <article className="produto-card" key={produto.id}>
@@ -214,12 +225,15 @@ const Produto = ({ termoBusca = '', onAdicionarCarrinho}) => {
           ))}
         </div>
 
+        {/* Barra da paginação exibida apenas se houver mais de 1 página*/}
         {totalPaginas > 1 && (
           <div className="paginacao-container">
+            {/* Botão para voltar á pagina anterior (desabilitado se já estiver na página 1*/}
             <button type="button" className="paginacao-seta seta-direita" onClick={() => mudarPagina(paginaAtual - 1)} disabled={paginaAtual === 1} aria-label="Página anterior">
               <img src={setaIcone} alt="Anterior" />
             </button>
 
+            {/*Gera um botão númerico para cada página existente (1, 2, 3..)*/}
             <div className="paginacao-numeros">
               {Array.from({ length: totalPaginas }, (_, i) => i + 1).map((numero) => (
                 <button type="button" key={numero} className={`paginacao-numero ${paginaAtual === numero ? 'ativo' : ''}`} onClick={() => mudarPagina(numero)}>
@@ -228,6 +242,7 @@ const Produto = ({ termoBusca = '', onAdicionarCarrinho}) => {
               ))}
             </div>
 
+           {/* Botão para avançar à próxima página (desabilitado se já estiver na última página)*/}
             <button type="button" className="paginacao-seta" onClick={() => mudarPagina(paginaAtual + 1)} disabled={paginaAtual === totalPaginas} aria-label="Próxima Página">
               <img src={setaIcone} alt="Próxima" />
             </button>
