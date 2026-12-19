@@ -1,8 +1,10 @@
 import React from 'react';
 import './productcard.css';
 
+//Importação da imagem local usada nos card do produto
 import productImg from '../../images/imagem_produto.png';
 
+// Lista estática com os dados dos produtos exibidos na seção de ofertas
 const produtos = [
   {
     id: 1,
@@ -55,18 +57,27 @@ const produtos = [
   
 ];
 
+// Componente que exibe a grade de cards de "Ofertas do Dia"
+// Recebe a função onAdicionarCarrinho via props adicionar o item ao carrinho global
+
 const ProductCards = ({onAdicionarCarrinho}) => {
   return (
     <section className="ofertas-section">
+      {/* Titúlo Principal*/}
       <h2 className="ofertas-titulo">Ofertas do Dia</h2>
 
+      {/* Grade que organiza cards lado a lado */}
       <div className="ofertas-grid">
+        {/* Percorra o array de produtos e renderiza um card para cada item */}
         {produtos.map((produto) => (
+          // 'key' identifica cada card de forma única para o React
           <article className="produto-card" key={produto.id}>
+            {/* Container da imagem do produto */}
             <div className="produto-img-box">
               <img src={produto.imagem} alt={produto.nome} />
             </div>
-
+            
+            {/* Bloco com todas as informações comerciais do produto */}
             <div className="produto-info">
               <h3 className="produto-nome">{produto.nome}</h3>
 
